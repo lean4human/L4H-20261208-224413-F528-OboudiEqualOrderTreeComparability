@@ -24,6 +24,30 @@
           "value": "猜想询问将独立等价类上的偏序限制于固定顶点数的树时是否成为全序。它比较的是独立多项式在相应最大实根区间上的取值。Oboudi 原文推论 1 给出极值路径与星，定理 14 给出部分星状树之间的比较。"
         }
       },
+      "review": {
+        "boundary_cases": "Fin 0 has no connected graph. At order one the polynomial is 1 + x. The interval contains its greatest root and 0, and at 0 each polynomial is 1. Independence-equivalent trees give both weak comparisons.",
+        "correspondence": {
+          "conclusion": "The target asks for the disjunction of the two weak relations. Each direction uses its own first graph’s root and equality of the polynomials is allowed.",
+          "correspondence": "Relabel each n-vertex tree by a bijection to Fin n. This preserves adjacency, treehood and the size-by-size counts of independent sets, hence both greatest real roots and the two comparisons. The theorem on the fixed starlike family applies by specializing the universally quantified tree pair.",
+          "definitions": "Mathlib indepSetFinset counts independent subsets of a specified size. The target includes r = 0 and r = n. IsGreatest specifies a real zero that is at least every real zero. GraphAtLeast compares the polynomial of its first argument below that of its second throughout Set.Icc from the first graph’s greatest zero to 0.",
+          "hypotheses": "Every natural n and every two finite simple graphs on Fin n are quantified. Requiring both graphs to be trees restricts n to positive orders and imposes connectedness and acyclicity.",
+          "reviewer": "site-review-KQNmCJervK6tEJEN62CF5HHZEOtaNqgJ1CyXDKg9DC0",
+          "scope": "The registration covers the numbered equal-order tree conjecture and the tree reading of its preceding sentence. Conjecture 2 bounds strict chains. The §6 totality guess restricts to starlike trees of fixed order and maximum degree, and Conjecture 3 asks for a strict lexicographic characterization. The two degree-sequence questions at the end of §6 likewise have distinct conclusions.",
+          "source_statement": "Mohammad Reza Oboudi, arXiv:1303.3222v1, §3, Conjecture 1, printed and PDF p. 4, with the graph order defined on the same page and independent-set counts in §1."
+        },
+        "dependencies": "The frozen imports and target were recompiled in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The candidate independently compiled from the frozen target and the two upstream source blobs at e1232e1d7d19b06c360ba2a2ced25cdf56be908e. Both the upstream declaration and wishpool_disproof depend on propext, Classical.choice and Quot.sound.",
+        "domains": "Every natural n and every two finite simple graphs on Fin n are quantified. Requiring both graphs to be trees restricts n to positive orders and imposes connectedness and acyclicity.",
+        "evidence": {
+          "audit_sha256": "d3581f803ccecf45226e5308842f0914881d9580cc785343f4a2925a759a635f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2928f26c20d9a77b332b2703bf97a590fd4335cbfd52da3463a69f67a5a24a2"
+        },
+        "nonvacuity": "The singleton tree realizes order one and paths realize every positive order. Section 2, Theorem 1 supplies real root existence for nonempty graphs. The nonzero constant term implies the polynomial is nonzero, so its finite real root set has a greatest element.",
+        "preparer": "site-publication-ca3965c41aeafccb02b5352aa74a1fafaa62cdc7",
+        "reviewer": "site-review-KQNmCJervK6tEJEN62CF5HHZEOtaNqgJ1CyXDKg9DC0",
+        "source_sha256": "cfe56dbd917ea9a88f59e0b4ce3dd3e56919bf0f6f8d92ebb73cfc6315976192",
+        "target_digest": "9e0553762ad4b016546385b652e0bc87d4741134c51b44be979e9ca208b4eb81"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Oboudi"
@@ -34,7 +58,7 @@
         "revision": "ca3965c41aeafccb02b5352aa74a1fafaa62cdc7",
         "sha256": "cfe56dbd917ea9a88f59e0b4ce3dd3e56919bf0f6f8d92ebb73cfc6315976192"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9e0553762ad4b016546385b652e0bc87d4741134c51b44be979e9ca208b4eb81"
     }
   }
