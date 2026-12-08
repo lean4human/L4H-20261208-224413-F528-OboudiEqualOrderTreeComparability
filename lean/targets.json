@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224413-F528-OboudiEqualOrderTreeComparability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $T_1$ and $T_2$ be arbitrary finite simple trees with $n$ vertices each. Does at least one of the following weak comparisons always hold?\n$$T_1\\succeq T_2\\quad\\text{or}\\quad T_2\\succeq T_1.$$\nThe comparison $\\succeq$ is the independence-polynomial order defined below.",
+          "title": "Oboudi’s Conjecture 1 on comparability of equal-order trees",
+          "value": "The conjecture asks whether the partial order on independence-equivalence classes becomes total when restricted to trees of a fixed vertex order. It tests comparability of entire independence polynomials on their greatest-root intervals. Oboudi’s Corollary 1 gives the extremal path and star, and Theorem 14 compares certain starlike trees."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $T_1$ 与 $T_2$ 是任意两棵各有 $n$ 个顶点的有限简单树。以下两个弱比较是否总有至少一个成立？\n$$T_1\\succeq T_2\\quad\\text{或}\\quad T_2\\succeq T_1.$$\n其中 $\\succeq$ 是下文定义的独立多项式序。",
+          "title": "Oboudi 猜想 1：同阶树在独立多项式序下的可比性",
+          "value": "猜想询问将独立等价类上的偏序限制于固定顶点数的树时是否成为全序。它比较的是独立多项式在相应最大实根区间上的取值。Oboudi 原文推论 1 给出极值路径与星，定理 14 给出部分星状树之间的比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Oboudi"
+        ],
+        "locator": "§3, Conjecture 1, printed p. 4 (PDF p. 4), including the preceding total-order guess.",
+        "path": "README.md",
+        "prior_credit": "Oboudi posed the conjecture in the 2013 preprint. Theorem 14 establishes comparison for majorization-comparable arm tuples in a fixed-degree starlike family. Beaton and Cameron, arXiv:2006.05511v2 (2022), §4, pp. 21–22, Conjecture 4.5 and Figure 17, disprove comparability of arbitrary equal-order trees with two eight-vertex trees. TrureTuring formalizes incomparability of two fourteen-vertex starlike trees of maximum degree four at commit e1232e1d7d19b06c360ba2a2ced25cdf56be908e, which also refutes the unrestricted Conjecture 1.",
+        "revision": "ca3965c41aeafccb02b5352aa74a1fafaa62cdc7",
+        "sha256": "cfe56dbd917ea9a88f59e0b4ce3dd3e56919bf0f6f8d92ebb73cfc6315976192"
+      },
+      "state": "preparing",
+      "target_digest": "9e0553762ad4b016546385b652e0bc87d4741134c51b44be979e9ca208b4eb81"
+    }
+  }
 }
