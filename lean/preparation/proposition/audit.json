@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 has no connected graph. At order one the polynomial is 1 + x. The interval contains its greatest root and 0, and at 0 each polynomial is 1. Independence-equivalent trees give both weak comparisons.",
+      "clause": "independence-polynomial",
+      "conclusion": "The target asks for the disjunction of the two weak relations. Each direction uses its own first graph’s root and equality of the polynomials is allowed.",
+      "definitions": "Mathlib indepSetFinset counts independent subsets of a specified size. The target includes r = 0 and r = n. IsGreatest specifies a real zero that is at least every real zero. GraphAtLeast compares the polynomial of its first argument below that of its second throughout Set.Icc from the first graph’s greatest zero to 0.",
+      "dependencies": "The frozen imports and target were recompiled in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The candidate independently compiled from the frozen target and the two upstream source blobs at e1232e1d7d19b06c360ba2a2ced25cdf56be908e. Both the upstream declaration and wishpool_disproof depend on propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The input graphs are finite and simple on the shared Fin n type. Both IsTree hypotheses enforce connectedness and acyclicity.",
+      "nonvacuity": "The singleton tree realizes order one and paths realize every positive order. Section 2, Theorem 1 supplies real root existence for nonempty graphs. The nonzero constant term implies the polynomial is nonzero, so its finite real root set has a greatest element.",
+      "quantifiers": "Every natural n and every two finite simple graphs on Fin n are quantified. Requiring both graphs to be trees restricts n to positive orders and imposes connectedness and acyclicity.",
+      "scope_and_credit": "The registration covers the numbered equal-order tree conjecture and the tree reading of its preceding sentence. Conjecture 2 bounds strict chains. The §6 totality guess restricts to starlike trees of fixed order and maximum degree, and Conjecture 3 asks for a strict lexicographic characterization. The two degree-sequence questions at the end of §6 likewise have distinct conclusions. Mohammad Reza Oboudi posed Conjecture 1 in 2013. Corollary 1 gives the star and path extrema and Theorem 14 proves comparisons under arm-tuple majorization. Iain Beaton and Ben Cameron give the two eight-vertex witnesses in arXiv:2006.05511v2, Figure 17. The TrureTuring declaration provides an independently formalized fourteen-vertex starlike pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has no connected graph. At order one the polynomial is 1 + x. The interval contains its greatest root and 0, and at 0 each polynomial is 1. Independence-equivalent trees give both weak comparisons.",
+      "clause": "greatest-root-weak-order",
+      "conclusion": "The target asks for the disjunction of the two weak relations. Each direction uses its own first graph’s root and equality of the polynomials is allowed.",
+      "definitions": "Mathlib indepSetFinset counts independent subsets of a specified size. The target includes r = 0 and r = n. IsGreatest specifies a real zero that is at least every real zero. GraphAtLeast compares the polynomial of its first argument below that of its second throughout Set.Icc from the first graph’s greatest zero to 0.",
+      "dependencies": "The frozen imports and target were recompiled in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The candidate independently compiled from the frozen target and the two upstream source blobs at e1232e1d7d19b06c360ba2a2ced25cdf56be908e. Both the upstream declaration and wishpool_disproof depend on propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The input graphs are finite and simple on the shared Fin n type. Both IsTree hypotheses enforce connectedness and acyclicity.",
+      "nonvacuity": "The singleton tree realizes order one and paths realize every positive order. Section 2, Theorem 1 supplies real root existence for nonempty graphs. The nonzero constant term implies the polynomial is nonzero, so its finite real root set has a greatest element.",
+      "quantifiers": "Every natural n and every two finite simple graphs on Fin n are quantified. Requiring both graphs to be trees restricts n to positive orders and imposes connectedness and acyclicity.",
+      "scope_and_credit": "The registration covers the numbered equal-order tree conjecture and the tree reading of its preceding sentence. Conjecture 2 bounds strict chains. The §6 totality guess restricts to starlike trees of fixed order and maximum degree, and Conjecture 3 asks for a strict lexicographic characterization. The two degree-sequence questions at the end of §6 likewise have distinct conclusions. Mohammad Reza Oboudi posed Conjecture 1 in 2013. Corollary 1 gives the star and path extrema and Theorem 14 proves comparisons under arm-tuple majorization. Iain Beaton and Ben Cameron give the two eight-vertex witnesses in arXiv:2006.05511v2, Figure 17. The TrureTuring declaration provides an independently formalized fourteen-vertex starlike pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has no connected graph. At order one the polynomial is 1 + x. The interval contains its greatest root and 0, and at 0 each polynomial is 1. Independence-equivalent trees give both weak comparisons.",
+      "clause": "equal-order-tree-comparability",
+      "conclusion": "The target asks for the disjunction of the two weak relations. Each direction uses its own first graph’s root and equality of the polynomials is allowed.",
+      "definitions": "Mathlib indepSetFinset counts independent subsets of a specified size. The target includes r = 0 and r = n. IsGreatest specifies a real zero that is at least every real zero. GraphAtLeast compares the polynomial of its first argument below that of its second throughout Set.Icc from the first graph’s greatest zero to 0.",
+      "dependencies": "The frozen imports and target were recompiled in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The candidate independently compiled from the frozen target and the two upstream source blobs at e1232e1d7d19b06c360ba2a2ced25cdf56be908e. Both the upstream declaration and wishpool_disproof depend on propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The input graphs are finite and simple on the shared Fin n type. Both IsTree hypotheses enforce connectedness and acyclicity.",
+      "nonvacuity": "The singleton tree realizes order one and paths realize every positive order. Section 2, Theorem 1 supplies real root existence for nonempty graphs. The nonzero constant term implies the polynomial is nonzero, so its finite real root set has a greatest element.",
+      "quantifiers": "Every natural n and every two finite simple graphs on Fin n are quantified. Requiring both graphs to be trees restricts n to positive orders and imposes connectedness and acyclicity.",
+      "scope_and_credit": "The registration covers the numbered equal-order tree conjecture and the tree reading of its preceding sentence. Conjecture 2 bounds strict chains. The §6 totality guess restricts to starlike trees of fixed order and maximum degree, and Conjecture 3 asks for a strict lexicographic characterization. The two degree-sequence questions at the end of §6 likewise have distinct conclusions. Mohammad Reza Oboudi posed Conjecture 1 in 2013. Corollary 1 gives the star and path extrema and Theorem 14 proves comparisons under arm-tuple majorization. Iain Beaton and Ben Cameron give the two eight-vertex witnesses in arXiv:2006.05511v2, Figure 17. The TrureTuring declaration provides an independently formalized fourteen-vertex starlike pair.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2928f26c20d9a77b332b2703bf97a590fd4335cbfd52da3463a69f67a5a24a2",
+  "repository": "lean4human/L4H-20261208-224413-F528-OboudiEqualOrderTreeComparability",
+  "reviewer_operation": "site-review-KQNmCJervK6tEJEN62CF5HHZEOtaNqgJ1CyXDKg9DC0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses carry the source’s counting polynomial, greatest-root closed-interval weak comparison and universal same-order tree disjunction. Relabel each n-vertex tree by a bijection to Fin n. This preserves adjacency, treehood and the size-by-size counts of independent sets, hence both greatest real roots and the two comparisons. The theorem on the fixed starlike family applies by specializing the universally quantified tree pair. The registration covers the numbered equal-order tree conjecture and the tree reading of its preceding sentence. Conjecture 2 bounds strict chains. The §6 totality guess restricts to starlike trees of fixed order and maximum degree, and Conjecture 3 asks for a strict lexicographic characterization. The two degree-sequence questions at the end of §6 likewise have distinct conclusions.",
+  "source_digest": "cfe56dbd917ea9a88f59e0b4ce3dd3e56919bf0f6f8d92ebb73cfc6315976192",
+  "target_id": "proposition"
+}

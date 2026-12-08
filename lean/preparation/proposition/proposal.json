@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonempty finite simple graph $G$, write $I(G,x)=\\sum_{r=0}^{|V(G)|}s_r(G)x^r$, where $s_r(G)$ counts independent vertex sets of size $r$, including the empty set for $r=0$.",
+      "id": "independence-polynomial",
+      "lean_fragment": "∑ r ∈ range (n + 1), C ((G.indepSetFinset r).card : ℝ) * X ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$G\\succeq H\\quad\\Longleftrightarrow\\quad I(G,x)\\le I(H,x)\\quad\\text{for all }x\\in[\\xi(G),0].$$",
+      "id": "greatest-root-weak-order",
+      "lean_fragment": "∃ ξ : ℝ, IsGreatest {x | (independencePolynomial G).eval x = 0} ξ ∧\n    ∀ x ∈ Set.Icc ξ 0, (independencePolynomial G).eval x ≤ (independencePolynomial H).eval x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, let $T_1$ and $T_2$ be arbitrary finite simple trees with $n$ vertices each. Does at least one of the following weak comparisons always hold?\n$$T_1\\succeq T_2\\quad\\text{or}\\quad T_2\\succeq T_1.$$",
+      "id": "equal-order-tree-comparability",
+      "lean_fragment": "∀ (n : ℕ) (G H : SimpleGraph (Fin n)), G.IsTree → H.IsTree →\n    (GraphAtLeast G H ∨ GraphAtLeast H G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca3965c41aeafccb02b5352aa74a1fafaa62cdc7",
+  "reading": {
+    "en": {
+      "contribution": "Decide whether every pair of trees with the same positive number of vertices is weakly comparable on the intervals starting at their respective greatest independence roots.",
+      "credit": "Mohammad Reza Oboudi posed Conjecture 1 in 2013. Corollary 1 gives the star and path extrema and Theorem 14 proves comparisons under arm-tuple majorization. Iain Beaton and Ben Cameron give the two eight-vertex witnesses in arXiv:2006.05511v2, Figure 17. The TrureTuring declaration provides an independently formalized fourteen-vertex starlike pair.",
+      "motivation": "Oboudi’s comparison is a partial order on independence-equivalence classes. Paths and stars are extremal at fixed tree order. Totality asks how every two such classes compare.",
+      "statement": "For every positive integer $n$, let $T_1$ and $T_2$ be arbitrary finite simple trees with $n$ vertices each. Does at least one of the following weak comparisons always hold?\n$$T_1\\succeq T_2\\quad\\text{or}\\quad T_2\\succeq T_1.$$\nThe comparison $\\succeq$ is the independence-polynomial order defined below.",
+      "title": "Oboudi’s Conjecture 1 on comparability of equal-order trees"
+    },
+    "zh": {
+      "contribution": "判定任意同阶有限简单树在各自最大实根至零的闭区间上是否至少满足一个弱比较方向。",
+      "credit": "Mohammad Reza Oboudi 于 2013 年提出猜想 1。Iain Beaton 与 Ben Cameron 在固定 v2 图 17 给出八顶点书面反例。TrureTuring 用两棵十四顶点星状树形式化了另一个反例。",
+      "motivation": "Oboudi 的比较关系在独立等价类上构成偏序。同阶树中的路径和星图给出两端极值，猜想进一步询问任意两类是否可比。",
+      "statement": "对每个正整数 $n$，设 $T_1$ 与 $T_2$ 是任意两棵各有 $n$ 个顶点的有限简单树。以下两个弱比较是否总有至少一个成立？\n$$T_1\\succeq T_2\\quad\\text{或}\\quad T_2\\succeq T_1.$$\n其中 $\\succeq$ 是下文定义的独立多项式序。",
+      "title": "Oboudi 猜想 1：同阶树在独立多项式序下的可比性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224413-F528-OboudiEqualOrderTreeComparability",
+  "review_scope": {
+    "boundary_cases": "Fin 0 has no connected graph. At order one the polynomial is 1 + x. The interval contains its greatest root and 0, and at 0 each polynomial is 1. Independence-equivalent trees give both weak comparisons.",
+    "correspondence": {
+      "conclusion": "The target asks for the disjunction of the two weak relations. Each direction uses its own first graph’s root and equality of the polynomials is allowed.",
+      "correspondence": "Relabel each n-vertex tree by a bijection to Fin n. This preserves adjacency, treehood and the size-by-size counts of independent sets, hence both greatest real roots and the two comparisons. The theorem on the fixed starlike family applies by specializing the universally quantified tree pair.",
+      "definitions": "Mathlib indepSetFinset counts independent subsets of a specified size. The target includes r = 0 and r = n. IsGreatest specifies a real zero that is at least every real zero. GraphAtLeast compares the polynomial of its first argument below that of its second throughout Set.Icc from the first graph’s greatest zero to 0.",
+      "hypotheses": "Every natural n and every two finite simple graphs on Fin n are quantified. Requiring both graphs to be trees restricts n to positive orders and imposes connectedness and acyclicity.",
+      "reviewer": "site-review-KQNmCJervK6tEJEN62CF5HHZEOtaNqgJ1CyXDKg9DC0",
+      "scope": "The registration covers the numbered equal-order tree conjecture and the tree reading of its preceding sentence. Conjecture 2 bounds strict chains. The §6 totality guess restricts to starlike trees of fixed order and maximum degree, and Conjecture 3 asks for a strict lexicographic characterization. The two degree-sequence questions at the end of §6 likewise have distinct conclusions.",
+      "source_statement": "Mohammad Reza Oboudi, arXiv:1303.3222v1, §3, Conjecture 1, printed and PDF p. 4, with the graph order defined on the same page and independent-set counts in §1."
+    },
+    "dependencies": "The frozen imports and target were recompiled in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The candidate independently compiled from the frozen target and the two upstream source blobs at e1232e1d7d19b06c360ba2a2ced25cdf56be908e. Both the upstream declaration and wishpool_disproof depend on propext, Classical.choice and Quot.sound.",
+    "domains": "Every natural n and every two finite simple graphs on Fin n are quantified. Requiring both graphs to be trees restricts n to positive orders and imposes connectedness and acyclicity.",
+    "nonvacuity": "The singleton tree realizes order one and paths realize every positive order. Section 2, Theorem 1 supplies real root existence for nonempty graphs. The nonzero constant term implies the polynomial is nonzero, so its finite real root set has a greatest element.",
+    "preparer": "site-publication-ca3965c41aeafccb02b5352aa74a1fafaa62cdc7",
+    "reviewer": "site-review-KQNmCJervK6tEJEN62CF5HHZEOtaNqgJ1CyXDKg9DC0",
+    "source_sha256": "cfe56dbd917ea9a88f59e0b4ce3dd3e56919bf0f6f8d92ebb73cfc6315976192",
+    "target_digest": "9e0553762ad4b016546385b652e0bc87d4741134c51b44be979e9ca208b4eb81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Oboudi"
+    ],
+    "locator": "§3, Conjecture 1, printed p. 4 (PDF p. 4), including the preceding total-order guess.",
+    "path": "README.md",
+    "prior_credit": "Oboudi posed the conjecture in the 2013 preprint. Theorem 14 establishes comparison for majorization-comparable arm tuples in a fixed-degree starlike family. Beaton and Cameron, arXiv:2006.05511v2 (2022), §4, pp. 21–22, Conjecture 4.5 and Figure 17, disprove comparability of arbitrary equal-order trees with two eight-vertex trees. TrureTuring formalizes incomparability of two fourteen-vertex starlike trees of maximum degree four at commit e1232e1d7d19b06c360ba2a2ced25cdf56be908e, which also refutes the unrestricted Conjecture 1.",
+    "revision": "ca3965c41aeafccb02b5352aa74a1fafaa62cdc7",
+    "sha256": "cfe56dbd917ea9a88f59e0b4ce3dd3e56919bf0f6f8d92ebb73cfc6315976192"
+  },
+  "source_digest": "cfe56dbd917ea9a88f59e0b4ce3dd3e56919bf0f6f8d92ebb73cfc6315976192",
+  "sources": {
+    "README.md": {
+      "sha256": "cfe56dbd917ea9a88f59e0b4ce3dd3e56919bf0f6f8d92ebb73cfc6315976192"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Topology.Algebra.Polynomial\n\nopen Finset Polynomial SimpleGraph\nopen scoped Polynomial\n\n/-- Coefficient `r` counts independent vertex sets of size `r`. -/\nnoncomputable def OboudiTreeComparability.independencePolynomial {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ[X] :=\n  ∑ r ∈ range (n + 1), C ((G.indepSetFinset r).card : ℝ) * X ^ r\n\n/-- Oboudi's weak comparison, on the closed interval from G's greatest real root. -/\ndef OboudiTreeComparability.GraphAtLeast {n : ℕ} (G H : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] [DecidableRel H.Adj] : Prop :=\n  ∃ ξ : ℝ, IsGreatest {x | (independencePolynomial G).eval x = 0} ξ ∧\n    ∀ x ∈ Set.Icc ξ 0, (independencePolynomial G).eval x ≤ (independencePolynomial H).eval x\n\nopen OboudiTreeComparability\n\n/-- Oboudi, arXiv:1303.3222v1, §3, Conjecture 1. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n : ℕ) (G H : SimpleGraph (Fin n)), G.IsTree → H.IsTree →\n    (GraphAtLeast G H ∨ GraphAtLeast H G)\n",
+    "state": "preparing",
+    "target_digest": "9e0553762ad4b016546385b652e0bc87d4741134c51b44be979e9ca208b4eb81"
+  },
+  "target_id": "proposition"
+}
